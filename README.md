@@ -1,1 +1,11 @@
 # ParcelPath
+
+local tesitng
+在vs code run下面的指令启动local host
+php -S 127.0.0.1:8000
+run了之后打开链接http://127.0.0.1:8000
+
+deployed 网站
+https://parcelpath-gf7a.onrender.com
+
+push去github前建议local test 1轮
