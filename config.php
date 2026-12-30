@@ -6,7 +6,7 @@ function parcelConfig():array
     static $config=null;
     if($config !==null) return $config;
 
-    $localFile=__DIR__.'/config/local.php';
+    $localFile=__DIR__.'/config.local.php';
     $useLocal = in_array(PHP_SAPI,['cli','cli-server'],true) && getenv('RENDER') !== 'true' && is_file($localFile);
     $local=[];
     $error='';
