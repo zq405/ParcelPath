@@ -1,0 +1,26 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Local configuration
+config.local.php
+
+# Private files and uploads
+private/
+uploads/
+
+# Database backups
+backups/
+*.dump
+
+# Log files
+*.log
+
+# IDE settings
+.idea/
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
