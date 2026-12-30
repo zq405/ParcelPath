@@ -1,0 +1,13 @@
+**
+!Dockerfile
+!config.php
+!db.php
+!index.php
+!Backend/
+!Backend/**
+!Frontend/
+!Frontend/**
+!shared/
+!shared/**
+**/.env*
+**/*.log
