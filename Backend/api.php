@@ -1,4 +1,5 @@
 <?php
+//黄线error的其他module develop
 declare(strict_types=1);
 require_once __DIR__.'/../db.php';
 foreach(['M1','M2','M3','M4','M5'] as $module)
@@ -29,18 +30,26 @@ function reply(array $result, int $status=200):never
     exit;
 }
 
-function num(array $d, string $k):int
+function val(array $d, string $k, int $max=500):string
 {
-    $x=filter_var($d[$k]??null, FILTER_VALIDATE_INT,['options'=>['min_range'=>1,'max_range'=>2147483647]]);
-    requiresValue($x!==false,'Choose a valid '.$k.'.');
+    $x=is_string($d[$k]??null)?trim($d[$k]):'';
+    requireValue($x!=='' && strlen($x)<=$max*4 && preg_match_all('/./us',$x)<=$max,'Check the field'.$k.'.');
     return $x;
 }
 
-function newSession(int $d):void
+function num(array $d, string $k):int
+{
+    $x=filter_var($d[$k]??null, FILTER_VALIDATE_INT,['options'=>['min_range'=>1,'max_range'=>2147483647]]);
+    requireValue($x!==false,'Choose a valid '.$k.'.');
+    return $x;
+}
+
+function newSession(int $id):void
 {
     session_regenerate_id(true);
     $_SESSION=['uid'=>$id,'token'=>bin2hex(random_bytes(32))];
 }
+
 
 function handle(string $a, array $d, array &$paths):array
 {
@@ -76,7 +85,23 @@ function handle(string $a, array $d, array &$paths):array
     };
 }
 
-$paths=[];$db=null;
+function handleInTracksacntion(PDO $connection, string $action, array $data, array &$paths):array
+{
+    $connection->beginTransaction();
+    try
+    {
+        $result=handle($action, $data,$paths);
+        $connection->commit();
+        return $result;
+    }
+    catch(Throwable $error)
+    {
+        if($connection->inTransaction())$connection->rollBack();
+        throw $error;
+    }
+}
+
+$paths=[];
 try
 {
     requireValue($_SERVER['REQUEST_METHOD']==='POST'&&str_starts_with($_SERVER['CONTENT_TYPE']??'','application/json'),'Expected a JSON POST.');
@@ -86,14 +111,14 @@ try
     $a=$d['actions'];
     if(!in_array($a,['state','track'],true))
         requireValue(hash_equals($_SESSION['token'],$_SERVER['HTTPS_X_PARCELPATH']??''),'Refresh the page and try again.');
-    $db=db();$db->beginTransaction();
-    $result-handle($a,$d,$paths);
-    $db->commit();
+    //$db=db();$db->beginTransaction();
+    $result=handleInTracksacntion(db(),$a,$d,$paths);
+    //$db->commit();
     reply($result);
 }
 catch(Throwable $e)
 {
-    if($db && $db->inTransaction()) $db->rollBack();
+    //if($db && $db->inTransaction()) $db->rollBack();
     removeCloudProofs($paths);
     if($e instanceof DomainException) reply(['error'=>$e->getMessage()],422);
     error_log('ParcelPath'.get_class($e).'[' .$e->getCode().']');
