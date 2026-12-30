@@ -11,3 +11,4 @@
 !shared/**
 **/.env*
 **/*.log
+!config.local.php
