@@ -1,9 +1,12 @@
 # ParcelPath
 
 local tesitng: <br>
-在vs code run下面的指令启动local host <br>
-php -S 127.0.0.1:8000 <br>
-run了之后打开链接http://127.0.0.1:8000 <br>
+右键project file打开terminal<br>
+!(readmeDocument/open_terminal.png)
+输入php -S 127.0.0.1:8000 <br>
+!(readmeDocument/run.png)<br>
+!(readmeDocument/after_run.png)<br>
+run了之后用browser打开这个链接http://127.0.0.1:8000 <br>
 
 deployed 网站 <br>
 https://parcelpath-gf7a.onrender.com<br>
