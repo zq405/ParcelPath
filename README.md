@@ -2,10 +2,10 @@
 
 local tesitng: <br>
 右键project file打开terminal<br>
-!(readmeDocument/open_terminal.png)
+![项目截图](readmeDocument/open_terminal.png)<br>
 输入php -S 127.0.0.1:8000 <br>
-!(readmeDocument/run.png)<br>
-!(readmeDocument/after_run.png)<br>
+![项目截图](readmeDocument/run.png)<br>
+![项目截图](readmeDocument/after_run.png)<br>
 run了之后用browser打开这个链接http://127.0.0.1:8000 <br>
 
 deployed 网站 <br>
